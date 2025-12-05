@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sindi jewelry heaven shop</title>
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+
+    body {
+      display:flex;
+      min-height:100vh;
+      background-color:#f5f6fa;
+    }
+
+    .sidebar {
+      width:250px;
+      background-color:#cab48c;
+      color:#A88445;
+      display:flex;
+      flex-direction:column;
+      padding:20px;
+    }
+
+    .sidebar h2 {
+      text-align:center;
+      margin-bottom:30px;
+      font-size:22px;
+      border-bottom:2px solid #B9975B;
+      padding-bottom:10px;
+      color:#000;
+    }
+
+    .menu a {
+      color:#0a0a0a;
+      text-decoration:none;
+      padding:12px 15px;
+      border-radius:8px;
+      display:block;
+      margin-bottom:10px;
+      transition:0.3s;
+      cursor:pointer;
+    }
+
+    .menu a:hover,
+    .menu a.active {
+      background-color:#B9975B;
+    }
+
+    .main-content {
+      flex:1;
+      padding:30px;
+      transition:0.3s;
+    }
+
+    img { width:100%; }
+  </style>
+</head>
+
+<body>
+
+
+  <div id="notifBox"
+    style="
+      position:fixed;
+      top:-80px;
+      left:50%;
+      transform:translateX(-50%);
+      background:#B9975B;
+      color:white;
+      padding:15px 25px;
+      border-radius:8px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.25);
+      font-weight:600;
+      transition:0.5s;
+      z-index:9999;
+    ">
+  </div>
+
+  <div class="sidebar">
+    <h2>Sindi jewelry heaven shop</h2>
+
+    <div class="menu">
+      <a class="active" onclick="showContent('dashboard', event)">Dashboard</a>
+      <a onclick="showContent('member', event)">Daftar Member</a>
+      <a onclick="showContent('keranjang', event)">Keranjang</a>
+      <a onclick="showContent('kontak', event)">Kontak</a>
+    </div>
+  </div>
+
+  <div class="main-content" id="main-content">
+    <img src="Screenshot (102).png" />
+  </div>
+
+<script>
+
+function showContent(page, event) {
+  const content = document.getElementById("main-content");
+  const links = document.querySelectorAll(".menu a");
+
+  if(event){
+    links.forEach(l => l.classList.remove("active"));
+    event.target.classList.add("active");
+  }
+
+  content.style.opacity = 0;
+
+  setTimeout(() => {
+    let html = "";
+
+    switch(page) {
+
+ 
+         case 'dashboard':
+  html = `
+  <div style="text-align:center; margin-bottom:30px;">
+    <h1 style="font-size:28px;">Temukan Kilauan yang Sesuai dengan Fashion Anda</h1>
+  </div>
+
+  <!-- KATEGORI ANTING -->
+  <h2 style="margin-left:10px; margin-bottom:10px; font-size:20px;">Anting</h2>
+
+  <div style="
+    display:flex;
+    gap:25px;
+    flex-wrap:wrap;
+    padding:10px 20px;
+  ">
+  <div style="width:260px; background:white; border-radius:12px;
+      box-shadow:0 3px 10px rgba(0,0,0,0.1); padding:15px; text-align:center;">
+      <img src="Anting TEDDY Bear Hoop.jpg" style="width:100%; height:220px; object-fit:cover; border-radius:10px;">
+      <h3>Anting TEDDY Bear Hoop</h3>
+      <p>Rp 2.985.901</p>
+    </div>
+   
+    <div style="width:260px; background:white; border-radius:12px;
+      box-shadow:0 3px 10px rgba(0,0,0,0.1); padding:15px; text-align:center;">
+      <img src="Anting Love Letter Feather Huggie.jpg" style="width:100%; height:220px; object-fit:cover; border-radius:10px;">
+      <h3>Anting Love Letter Feather Huggie</h3>
+      <p>Rp 2.501.700</p>
+    </div>
+   
+    <div style="width:260px; background:white; border-radius:12px;
+      box-shadow:0 3px 10px rgba(0,0,0,0.1); padding:15px; text-align:center;">
+      <img src="Anting Kasmaran Ceti.jpg" style="width:100%; height:220px; object-fit:cover; border-radius:10px;">
+      <h3>Anting Kasmaran Ceti</h3>
+      <p>Rp 20.800.000</p>
+    </div>
+
+  </div>
+
+  <!-- KATEGORI CINCIN -->
+  <h2 style="margin-left:10px; margin-top:25px; margin-bottom:10px; font-size:20px;">Cincin</h2>
+
+  <div style="
+    display:flex;
+    gap:25px;
+    flex-wrap:wrap;
+    padding:10px 20px;
+  ">
+     <div style="width:260px; background:white; border-radius:12px;
+      box-shadow:0 3px 10px rgba(0,0,0,0.1); padding:15px; text-align:center;">
+      <img src="Cincin Night Sky Stars.jpg" style="width:100%; height:220px; object-fit:cover; border-radius:10px;">
+      <h3>Cincin Night Sky Stars</h3>
+      <p>Rp 1.534.440</p>
+    </div>
+
+    <div style="width:260px; background:white; border-radius:12px;
+      box-shadow:0 3px 10px rgba(0,0,0,0.1); padding:15px; text-align:center;">
+      <img src="Cincin Sugar Rush Heart.jpg" style="width:100%; height:220px; object-fit:cover; border-radius:10px;">
+      <h3>Cincin Sugar Rush Heart</h3>
+      <p>Rp 1.547.900</p>
+    </div>
+
+     <div style="width:260px; background:white; border-radius:12px;
+      box-shadow:0 3px 10px rgba(0,0,0,0.1); padding:15px; text-align:center;">
+      <img src="Cincin Lovekey Pink Heart.jpg" style="width:100%; height:220px; object-fit:cover; border-radius:10px;">
+      <h3>Cincin Lovekey Pink Heart</h3>
+      <p>Rp 1.749.800</p>
+    </div>
+
+  </div>
+
+  <!-- KATEGORI GELANG -->
+  <h2 style="margin-left:10px; margin-top:25px; margin-bottom:10px; font-size:20px;">Gelang</h2>
+
+  <div style="
+    display:flex;
+    gap:25px;
+    flex-wrap:wrap;
+    padding:10px 20px;
+  ">
+     <div style="width:260px; background:white; border-radius:12px;
+      box-shadow:0 3px 10px rgba(0,0,0,0.1); padding:15px; text-align:center;">
+      <img src="Gelang Blossoms Colorful Flowers Bracelet.jpg" style="width:100%; height:220px; object-fit:cover; border-radius:10px;">
+      <h3>Gelang Blossoms Colorful Flowers Bracelet</h3>
+      <p>Rp 3.647.660</p>
+    </div>
+    
+    <div style="width:260px; background:white; border-radius:12px;
+      box-shadow:0 3px 10px rgba(0,0,0,0.1); padding:15px; text-align:center;">
+      <img src="Gelang Blush.jpg" style="width:100%; height:220px; object-fit:cover; border-radius:10px;">
+      <h3>Gelang Blush</h3>
+      <p>Rp 1.480.601</p>
+    </div>
+
+    <div style="width:260px; background:white; border-radius:12px;
+      box-shadow:0 3px 10px rgba(0,0,0,0.1); padding:15px; text-align:center;">
+      <img src="Gelang Love Letter Feather.jpg" style="width:100%; height:220px; object-fit:cover; border-radius:10px;">
+      <h3>Gelang Love Letter Feather</h3>
+      <p>Rp 3.714.960</p>
+    </div>
+
+    <div style="width:260px; background:white; border-radius:12px;
+      box-shadow:0 3px 10px rgba(0,0,0,0.1); padding:15px; text-align:center;">
+      <img src="Gelang Seaside Seashell.jpg" style="width:100%; height:220px; object-fit:cover; border-radius:10px;">
+      <h3>Gelang Seaside Seashell</h3>
+      <p>Rp 3.647.660</p>
+    </div>
+
+    <div style="width:260px; background:white; border-radius:12px;
+      box-shadow:0 3px 10px rgba(0,0,0,0.1); padding:15px; text-align:center;">
+      <img src="Gelang TEDDY Single Bear.jpg" style="width:100%; height:220px; object-fit:cover; border-radius:10px;">
+      <h3>Gelang TEDDY Single Bear</h3>
+      <p>Rp 2.274.740</p>
+    </div>
+
+      <div style="width:260px; background:white; border-radius:12px;
+      box-shadow:0 3px 10px rgba(0,0,0,0.1); padding:15px; text-align:center;">
+      <img src="Gelang Sugar Rush Heart Shape Charm.jpg" style="width:100%; height:220px; object-fit:cover; border-radius:10px;">
+      <h3>Gelang Sugar Rush Heart Shape Charm</h3>
+      <p></p>Rp 2.907.360
+    </div>
+
+  </div>
+  <!-- KATEGORI KALUNG / LIONTIN -->
+  <h2 style="margin-left:10px; margin-top:25px; margin-bottom:10px; font-size:20px;">Kalung / Liontin</h2>
+
+  <div style="
+    display:flex;
+    gap:25px;
+    flex-wrap:wrap;
+    padding:10px 20px;
+  ">
+     <div style="width:260px; background:white; border-radius:12px;
+      box-shadow:0 3px 10px rgba(0,0,0,0.1); padding:15px; text-align:center;">
+      <img src="Kalung Lovekey.jpg" style="width:100%; height:220px; object-fit:cover; border-radius:10px;">
+      <h3>Kalung Lovekey</h3>
+      <p>Rp 3.190.020</p>
+    </div>
+
+    
+    <div style="width:260px; background:white; border-radius:12px;
+      box-shadow:0 3px 10px rgba(0,0,0,0.1); padding:15px; text-align:center;">
+      <img src="Liontin Sugar Rush Heart.jpg" style="width:100%; height:220px; object-fit:cover; border-radius:10px;">
+      <h3>Liontin Sugar Rush Heart</h3>
+      <p>Rp 1.278.7000</p>
+    </div>
+
+     <div style="width:260px; background:white; border-radius:12px;
+      box-shadow:0 3px 10px rgba(0,0,0,0.1); padding:15px; text-align:center;">
+      <img src="Liontin Love Letter Locket.jpg" style="width:100%; height:220px; object-fit:cover; border-radius:10px;">
+      <h3>Liontin Love Letter Locket.jpg</h3>
+      <pRp 2.570.860</p>
+    </div>
+
+  </div>
+  `;
+break;
+      case "member":
+        html = `
+        <h2>Daftar Member</h2>
+        <form id="formMember">
+          <label>Nama :</label><br>
+          <input type="text" required><br><br>
+
+          <label>Email :</label><br>
+          <input type="email" required><br><br>
+
+          <label>No HP :</label><br>
+          <input type="text" required><br><br>
+
+          <label>Alamat :</label><br>
+          <input type="text" required><br><br>
+
+          <label>Jenis Kelamin :</label><br>
+          <select required>
+            <option value="">Pilih</option>
+            <option>Perempuan</option>
+            <option>Laki-laki</option>
+          </select><br><br>
+
+          <label>Tanggal Lahir :</label><br>
+          <input type="date" required><br><br>
+
+          <button type="submit">Daftar</button>
+        </form>`;
+      break;
+
+      case "keranjang":
+        html = `
+
+    <div style="
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 25px; background:#B9975B; font-size:18px; font-weight:600;">
+      Keranjang Saya (4)
+      <span style="font-size:16px; color:#28354f;">Ubah</span>
+    </div>
+
+    <div style="width:90%; margin:auto; margin-top:15px;">
+      ${createCartItem("Gelang Love Letter Feather.jpg", "Gelang Love Letter Feather", "Rp 3.714.960", 1)}
+      ${createCartItem("Liontin Sugar Rush Heart.jpg", "Liontin Sugar Rush Heart", "Rp 1.278.7000", 1)}
+      ${createCartItem("Gelang Seaside Seashell.jpg","Gelang Seaside Seashell","Rp 3.647.660", 1)}
+      ${createCartItem("Gelang TEDDY Single Bear.jpg", "Gelang TEDDY Single Bear", "Rp 2.274.740", 1)}
+    </div>
+
+    <div style="
+      position:fixed; bottom:0; left:250px; right:0;
+      background:white; border-top:2px solid #eee;
+      padding:10px 20px; display:flex; justify-content:space-between;">
+      
+      <div style="display:flex; align-items:center; gap:10px;"></div>
+
+      <button 
+        onclick="showNotif('Masuk ke halaman checkout…'); loadPage('checkout')"
+        style="
+          background:#B9975B; color:white; padding:12px 25px;
+          border:none; border-radius:25px; font-weight:600; cursor:pointer;">
+          Checkout
+      </button>
+    </div>
+
+        `;
+      break;
+
+     case "checkout":
+        html = `
+<div style="
+  padding:15px 25px; 
+  font-size:20px; 
+  font-weight:600; 
+  border-bottom:1px solid #eee;
+">
+  ← Checkout
+</div>
+
+<div style="width:90%; margin:20px auto;">
+
+  <div style="display:flex; gap:15px; align-items:center; padding-bottom:15px; border-bottom:1px solid #eee;">
+    <img src="Gelang Love Letter Feather.jpg" style="width:100px; border-radius:8px;">
+    <div style="flex:1;">
+      <div style="font-weight:600;">Gelang Love Letter Feather</div>
+      <div style="color:#B9975B; font-weight:600;">Rp 3.714.960</div>
+      <div style="margin-top:4px;">x1</div>
+    </div>
+  </div>
+
+  <div style="margin-top:20px ;">
+    <div style="font-weight:600; margin-bottom:10px;">Opsi Pengiriman</div>
+    
+    <div style="
+      background:#F7E8D5; padding:12px; border-radius:8px; 
+      display:flex; justify-content:space-between; align-items:center;
+    ">
+      <div>
+        <div style="font-weight:600;">Hemat Kargo</div>
+        <div style="font-size:12px; margin-top:3px;">Estimasi tiba 22 - 26 Okt</div>
+      </div>
+      <div style="font-weight:600;">Rp 10.000</div>
+    </div>
+  </div>
+
+  <div style="margin-top:25px;">
+    <div style="font-weight:600; margin-bottom:10px;">Metode Pembayaran</div>
+
+    <label style="
+      display:flex; justify-content:space-between; padding:12px;
+      border:1px solid #ddd; border-radius:8px; margin-bottom:10px;
+    ">
+      COD
+      <input type="radio" name="pay" checked>
+    </label>
+
+    <label style="
+      display:flex; justify-content:space-between; padding:12px;
+      border:1px solid #ddd; border-radius:8px;
+    ">
+      Transfer Bank
+      <input type="radio" name="pay">
+    </label>
+  </div>
+
+  <div style="
+    margin-top:25px; padding:15px; background:#fafafa; border-radius:10px;
+    border:1px solid #eee;
+  ">
+    <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+      <span>Subtotal Produk</span> <span>Rp 3.714.960</span>
+    </div>
+    <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+      <span>Subtotal Pengiriman</span> <span>Rp 10.000</span>
+    </div>
+    <div style="display:flex; justify-content:space-between;">
+      <span>Biaya Layanan</span> <span>Rp 5.000</span>
+    </div>
+    
+    <hr style="margin:15px 0; border-color:#eee;">
+
+    <div style="display:flex; justify-content:space-between; font-weight:700; color:#B9975B;">
+      <span>Total Pembayaran</span>
+      <span>Rp 3.729.960</span>
+    </div>
+  </div>
+
+</div>
+
+<div style="
+  position:fixed; bottom:0; left:250px; right:0;
+  background:white; border-top:2px solid #eee;
+  padding:12px 20px; display:flex; justify-content:space-between; align-items:center;
+">
+  <div style="font-weight:700;">Total: Rp 3.729.960</div>
+
+  <button onclick="loadPage('pesanan')"
+    style="
+      background:#B9975B; color:white; padding:12px 20px;
+      border:none; border-radius:25px; font-weight:600; cursor:pointer;
+    ">
+    Buat Pesanan
+  </button>
+</div>
+`;
+      break;
+
+      case "kontak":
+        html = `
+        <h2>Kontak</h2>
+        <form id="formKontak">
+          <label>Nama :</label><br>
+          <input type="text" required><br><br>
+
+          <label>Email :</label><br>
+          <input type="email" required><br><br>
+
+          <label>Komentar :</label><br>
+          <textarea rows="5" required></textarea><br><br>
+
+          <button type="submit">Kirim</button>
+        </form>`;
+      break;
+
+      case "pesanan":
+        html = `
+          <div class="main-content" id="main-content">
+    <img src="2.jpg" />
+  </div>
+        `;
+      break;
+
+    } 
+content.innerHTML = html;
+content.style.opacity = 1;
+
+if (page === "member") {
+  setTimeout(() => {
+    const f = document.getElementById("formMember");
+    if (f) {
+      f.addEventListener("submit", function(e) {
+        e.preventDefault();
+        showNotif("Selamat! Anda telah resmi menjadi member.");
+        this.reset();
+      });
+    }
+  }, 50);
+}
+
+if (page === "kontak") {
+  setTimeout(() => {
+    const f = document.getElementById("formKontak");
+    if (f) {
+      f.addEventListener("submit", function(e) {
+        e.preventDefault();
+        showNotif("Terima kasih atas komentarnya. Masukan Anda menjadi motivasi kami untuk terus berkembang.");
+        this.reset();
+      });
+    }
+  }, 50);
+}
+
+  }, 200);
+}
+
+function loadPage(p){
+  showContent(p);
+}
+
+function createCartItem(img, title, price, qty){
+  return `
+  <div style="display:flex; padding:15px 0; border-bottom:2px solid #eee; align-items:center; gap:15px;">
+
+    <input type="checkbox" class="item-check" style="width:18px; height:18px;">
+
+    <img src="${img}" style="width:130px; border-radius:8px;">
+
+    <div style="flex:1;">
+      ${title}<br>
+      <div style="font-weight:600; margin:6px 0;">${price}</div>
+
+      <div style="display:flex; gap:10px; align-items:center;">
+        <button>-</button>
+        <span>${qty}</span>
+        <button>+</button>
+      </div>
+    </div>
+
+  </div>`;
+}
+
+function showNotif(text){
+  const box = document.getElementById("notifBox");
+  box.innerText = text;
+  
+  box.style.top = "20px";
+  setTimeout(()=>{
+    box.style.top = "-80px";
+  }, 2400);
+}
+
+</script>
+</body>
+</html>

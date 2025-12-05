@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sindi Shoes</title>
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+    body { display:flex; min-height:100vh; background-color:#f5f6fa; }
+
+    .sidebar {
+      width:250px; background-color:#264576; color:#ecf0f1;
+      display:flex; flex-direction:column; padding:20px;
+    }
+    .sidebar h2 { text-align:center; margin-bottom:30px; font-size:22px;
+      border-bottom:2px solid #34495e; padding-bottom:10px; }
+
+    .menu a {
+      color:#ecf0f1; text-decoration:none; padding:12px 15px;
+      border-radius:8px; display:block; margin-bottom:10px;
+      transition:0.3s; cursor:pointer;
+    }
+    .menu a:hover, .menu a.active { background-color:#34495e; }
+
+    .main-content { flex:1; padding:30px; transition:opacity 0.3s; }
+  </style>
+</head>
+
+<body>
+
+  <div class="sidebar">
+    <h2>SHOES</h2>
+    <div class="menu">
+      <a class="active" onclick="showContent('dashboard', event)">🏠 Dashboard</a>
+      <a onclick="showContent('member', event)">📞 Daftar Member</a>
+      <a onclick="showContent('keranjang', event)">🛒 Keranjang</a>
+      <a onclick="showContent('kontak', event)">💬 Kontak</a>
+    </div>
+  </div>
+
+  <div class="main-content" id="main-content">
+    <center>
+      <h1>Sindi Shoes</h1>
+      <p>Koleksi sepatu terlengkap untuk kamu</p>
+    </center>
+  </div>
+
+<script>
+function showContent(page, event) {
+  const content = document.getElementById("main-content");
+  const links = document.querySelectorAll(".menu a");
+
+  links.forEach(l => l.classList.remove("active"));
+  event.target.classList.add("active");
+
+  content.style.opacity = 0;
+
+  setTimeout(() => {
+    let html = "";
+
+    switch(page) {
+
+      case "dashboard":
+        html = `
+          <center>
+            <h1>Dashboard</h1>
+            <p>Selamat datang di Sindi Shoes</p>
+          </center>
+        `;
+        break;
+
+      case "member":
+        html = `
+          <h2>Daftar Member</h2>
+          <form>
+            <label>Nama :</label><br>
+            <input type="text" required><br><br>
+
+            <label>Email :</label><br>
+            <input type="email" required><br><br>
+
+            <label>No HP :</label><br>
+            <input type="text" required><br><br>
+
+            <label>Alamat :</label><br>
+            <input type="text" required><br><br>
+
+            <label>Jenis Kelamin :</label><br>
+            <select>
+              <option value="">Pilih</option>
+              <option>Perempuan</option>
+              <option>Laki-laki</option>
+            </select><br><br>
+
+            <label>Tanggal Lahir :</label><br>
+            <input type="date"><br><br>
+
+            <input type="reset" value="Daftar">
+          </form>
+        `;
+        break;
+
+   
+      case "keranjang":
+        html = `
+        <div style="
+          display:flex; align-items:center; justify-content:space-between;
+          padding:14px 25px; background:#264576; font-size:18px; font-weight:600;">
+          <img src="mgplupmbalm.jpg" style="width:25px;">
+          Keranjang Saya (3)
+          <span style="font-size:16px; color:#264576;">Ubah</span>
+        </div>
+
+        <div style="width:90%; margin:auto; margin-top:15px;">
+
+          <!-- ITEM 1 -->
+          <div style="display:flex; padding:15px 0; border-bottom:2px solid #eee; align-items:center;">
+            <input type="checkbox" style="width:25px; height:25px; margin-right:15px;">
+            <img src="N" style="width:130px; border-radius:8px; margin-right:15px;">
+            <div style="flex:1;">
+              Madame Gie Sun Serum SPF 30 PA+++<br>
+              <div style="font-weight:600; margin:6px 0;">Rp.45.000</div>
+              <div style="display:flex; gap:10px;">
+                <button>-</button><span>3</span><button>+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ITEM 2 -->
+          <div style="display:flex; padding:15px 0; border-bottom:2px solid #eee; align-items:center;">
+            <input type="checkbox" style="width:25px; height:25px; margin-right:15px;">
+            <img src="mgplupmbalm.jpg" style="width:130px; border-radius:8px; margin-right:15px;">
+            <div style="flex:1;">
+              Madame Gie Eyeshadow Palette<br>
+              <div style="font-weight:600; margin:6px 0;">Rp.36.000</div>
+              <div style="display:flex; gap:10px;">
+                <button>-</button><span>5</span><button>+</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div style="
+          position:fixed; bottom:0; left:250px; right:0;
+          background:white; border-top:2px solid #eee;
+          padding:10px 20px; display:flex; justify-content:space-between;">
+          
+          <div style="display:flex; align-items:center; gap:10px;">
+            <input type="checkbox"> Semua
+          </div>
+
+          <div>
+            Rp0 
+            <button style="
+              background:#264576; color:white; padding:12px 25px;
+              border:none; border-radius:25px; font-weight:600; cursor:pointer;">
+              Checkout (0)
+            </button>
+          </div>
+
+        </div>
+        `;
+        break;
+
+
+      case "kontak":
+        html = `
+          <h2>Kontak</h2>
+          <form>
+            <label>Nama :</label><br>
+            <input type="text" required><br><br>
+
+            <label>Email :</label><br>
+            <input type="email" required><br><br>
+
+            <label>Komentar :</label><br>
+            <textarea rows="5"></textarea><br><br>
+
+            <button>Kirim</button>
+          </form>
+        `;
+        break;
+    }
+
+    content.innerHTML = html;
+    content.style.opacity = 1;
+
+  }, 200);
+}
+</script>
+
+</body>
+</html>

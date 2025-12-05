@@ -1,0 +1,76 @@
+function showContent(page) {
+  const content = document.getElementById("content");
+  content.style.opacity = 0;
+
+  setTimeout(() => {
+    let html = "";
+
+    switch (page) {
+
+      case "member":
+        html = `
+        <h2>Daftar Member</h2>
+        <form id="formMember">
+          <label>Nama :</label><br>
+          <input type="text" required><br><br>
+
+          <label>Email :</label><br>
+          <input type="email" required><br><br>
+
+          <label>No. HP :</label><br>
+          <input type="tel" required><br><br>
+
+          <button type="submit">Daftar</button>
+        </form>`;
+      break;
+
+      case "kontak":
+        html = `
+        <h2>Kontak</h2>
+        <form id="formKontak">
+          <label>Nama :</label><br>
+          <input type="text" required><br><br>
+
+          <label>Email :</label><br>
+          <input type="email" required><br><br>
+
+          <label>Komentar :</label><br>
+          <textarea rows="5" required></textarea><br><br>
+
+          <button type="submit">Kirim</button>
+        </form>`;
+      break;
+
+      default:
+        html = "<h2>Halaman tidak ditemukan</h2>";
+      break;
+    }
+
+    content.innerHTML = html;
+    content.style.opacity = 1;
+
+    // EVENT MEMBER
+    if (page === "member") {
+      document.getElementById("formMember").addEventListener("submit", function(e) {
+        e.preventDefault();
+        alert("Selamat! Anda telah resmi menjadi member.");
+        this.reset();
+      });
+    }
+
+    // EVENT KONTAK
+    if (page === "kontak") {
+      document.getElementById("formKontak").addEventListener("submit", function(e) {
+        e.preventDefault();
+        alert("Terima kasih atas komentarnya. Masukan Anda menjadi motivasi kami untuk terus berkembang.");
+        this.reset();
+      });
+    }
+
+  }, 200);
+}
+
+function loadPage(p) {
+  showContent(p);
+}
+</html>
